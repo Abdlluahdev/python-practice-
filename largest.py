@@ -1,13 +1,8 @@
-# LEARNING NOTE: A  working version of
-# largest(); ties are handled with >=.
+# LEARNING NOTE:  working version of
+# largest();ties are handled with >=
 
-
-# Fixed the incorrect comparison opreators
-# (< -> >=)
-
-# so ties are covered.
-# All paths now end in a return;
-# largest(5, 5, 3) returns 5.
+# History: first attempt used < (inverted),
+# then > (ties uncovered), now >=.
 
 def largest(a,b,c):
 
@@ -27,14 +22,29 @@ def largest(a,b,c):
     else :
        return a
 
-  elif b > a:
+  # a >= b was false, so b > a is certain here.
 
+  else:
     if c > b:
-
       return c
+
     else:
       return b
 
-print(largest(7,5,2))
-print(largest(5,5,3))
 print(largest(5,5,5))
+print(largest(7,7,3))
+print(largest(10,15,7))
+
+# Another solution
+def largest_2(a,b,c):
+  if a >= b and a >= c:
+   return a
+
+  elif  b > a and b >c:
+
+   return b
+  else:
+   return c
+print(largest_2(5,5,5))
+print(largest_2(7,7,3))
+print(largest_2(7,15,3))
