@@ -1,48 +1,62 @@
-# Stage 1 (rewritten from memory): 
-# the first working idea,with known problems.
-# I split the problem into two parts:
+# Stage 2 (rewritten from memory): added 
+# filtering and input handling
+# Changes from stage 1:
 
-#   Part 1: count how many times each 
-#   digit appears (dict)
-#   Part 2: find the highest count 
-#   and return its digit
+#   - filter out digits that 
+#     appear less than twice (pop)
+#   - return a message if no digit is repeated
+#   - added try/except for non-numeric input
 
-# Known issues:
-#  - digits that appear
-#    only once are NOT filtered out
+# Known issues (intentional):
+#   - try wraps the whole function,
+#     it should only wrap the input line
+#   - RuntimeError: dict size changes
+#     while looping over it directly
+#   - the loop variable "count" 
+#     actually holds a digit (misleading name)
+# Next: narrow the try, 
+#      loop over list(digit_counter), 
+#      rename the variable
 
-#  - no input validation
-#    (empty input, negative numbers)
+try:
+ def most_repeated_digit(digit):
 
+   nums = str(digit)
+   digit_counter = {}
+   #part 1: count
+   for num in nums:
 
+     if num in digit_counter:
 
-def most_repeated_digit(digit):
+       digit_counter[num]+=1
+      
+     else:
+       digit_counter[num]=1
+      
+   for count in digit_counter:
+     
+      if digit_counter [count] < 2:
+        
+        digit_counter.pop(count)
+  
+   if len(digit_counter) < 1:
+    
+      return "an empty dict"
+  
+   List_keys = list(digit_counter)
+   List_Vals = list(digit_counter.values())
+  
+   most_re =List_Vals[0]
 
-  nums = str(digit)
-  digit_counter = {}
-  #part 1: count
-  for num in nums:
-
-    if num in digit_counter:
-
-      digit_counter[num]+=1
-    elif num not in digit_counter:
-
-      digit_counter[num]=1
-
-  List_keys = list(digit_counter)
-  List_Vals = list(digit_counter.values())
-  most_re =List_Vals[0]
-
-  #part 2: find the largest value
-  for count in List_Vals:
+   for count in List_Vals:
     if count  > most_re:
-      most_re = count
+        most_re = count
 
-  digit_index = List_Vals.index(most_re)
-  return int(List_keys[digit_index])
-
-
-print(most_repeated_digit(117778993))
+    digit_index = List_Vals.index(most_re)
+    return int(List_keys[digit_index])
+ digit = int(input("Enter a number:"))
+except ValueError:
+  print("Enter a whole number")
+print(most_repeated_digit(digit))
 
 
